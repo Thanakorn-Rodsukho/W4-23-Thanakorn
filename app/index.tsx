@@ -35,41 +35,73 @@ export default function Home() {
 
         <View style={myStyles.container}>
 
-            <Image
-                source={{ uri: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Wiki_Loves_Birds_Logo.png/794px-Wiki_Loves_Birds_Logo.png" }}
-                style={{ width: 100, height: 100 }}
-            />
+            <View style={myStyles.card}>
+                <Text style={myStyles.textTitle}>
+                    Animals Name
+                </Text>
 
-            <Text>
-                Animals : {animalName}
-            </Text>
+                <Image
+                    source={{ uri: "https://static.wikia.nocookie.net/gensin-impact/images/f/f5/Icon_Emoji_Paimon%27s_Paintings_44_Columbina_1.png/revision/latest?cb=20250915173316" }}
+                    style={{ width: 100, height: 100 }}
+                />
 
+                <Text>
+                    Animals : {animalName}
+                </Text>
 
+                <TextInput style={myStyles.input} value={value} onChangeText={setValue} placeholder='กรอกชื่อสัตว์' />
 
-            <TextInput style={myStyles.input} value={value} onChangeText={setValue} />
+                <TouchableOpacity style={myStyles.box} onPress={saveAnimal}>
+                    <Text style={{ textAlign: "center" }}>Save</Text>
+                </TouchableOpacity>
 
-            <TouchableOpacity onPress={saveAnimal}>
-                <Text>บันทึก</Text>
-            </TouchableOpacity>
+                <TouchableOpacity style={myStyles.box2} onPress={removeAnimal}>
+                    <Text style={{ textAlign: "center" }}>Delete</Text>
+                </TouchableOpacity>
 
-            <TouchableOpacity onPress={removeAnimal}>
-                <Text>ลบ</Text>
-            </TouchableOpacity>
+            </View>
         </View>
     )
 }
 
 const myStyles = StyleSheet.create({
+
+    textTitle: {
+        fontSize: 20,
+        fontWeight: 800
+    },
     container: {
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: "lightgreen"
+        backgroundColor: "lightsteelblue"
     },
     input: {
         borderWidth: 1,
-        borderRadius: 20,
+        borderRadius: 10,
         width: "80%"
     },
-
+    box: {
+        justifyContent: "center",
+        width: "30%",
+        height: 30,
+        backgroundColor: "lightgreen",
+        borderRadius: 5,
+        margin: 5
+    },
+    box2: {
+        justifyContent: "center",
+        width: "30%",
+        height: 30,
+        backgroundColor: "crimson",
+        borderRadius: 5,
+        margin: 5
+    },
+    card: {
+        justifyContent: "center",
+        alignItems: "center",
+        width: "80%",
+        backgroundColor: "gainsboro",
+        borderRadius: 15,
+    }
 })
